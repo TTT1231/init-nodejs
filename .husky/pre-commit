@@ -1,0 +1,26 @@
+# .husky/pre-commit
+
+# Prettier 格式化
+prettier $(git diff --cached --name-only --diff-filter=ACMR | sed 's| |\\ |g') --write --ignore-unknown
+
+# Prisma 迁移文件添加提交信息头
+find prisma/migrations -name "migration.sql" | while read -r file; do
+  if ! grep -q '^-- ------github commit hooks触发---------' "$file"; then
+
+    # 头信息
+    header="-- ------github commit hooks触发---------
+-- 作者: $(git config user.name)
+-- 邮箱: $(git config user.email)
+-- Git分支: $(git branch --show-current)
+-- 关联提交: $(git rev-parse --short HEAD)
+-- 提交日期: $(date +'%Y-%m-%d %H:%M:%S')
+"
+    # 插入头
+    echo "$header" | cat - "$file" > temp && mv temp "$file"
+    echo "✅ 已为 $file 添加Git提交头"
+    git add "$file"
+  fi
+done
+
+#  更新 Git 索引
+git update-index --again
