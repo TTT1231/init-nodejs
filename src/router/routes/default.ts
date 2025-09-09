@@ -1,6 +1,6 @@
 import type { Router } from 'express';
 import prisma from '#base/utils/dbUtils.js';
-import { email, z } from 'zod';
+import { z } from 'zod';
 
 //默认路由
 export const setupDefaultRoute = (router: Router) => {

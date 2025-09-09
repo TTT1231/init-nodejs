@@ -9,7 +9,8 @@
     "build": "node esbuild.config.mjs",
     "preview": "node dist/main.js",
     "prepare": "husky",
-    "format": "prettier --write \"src/**/*.ts\""
+    "format": "prettier --write \"src/**/*.ts\"",
+    "lint:fix": "eslint \"src/**/*.{js,ts}\" --fix"
   },
   "author": "TTT1231",
   "license": "ISC",
@@ -18,7 +19,12 @@
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.3",
     "@types/node": "^24.3.1",
+    "@typescript-eslint/eslint-plugin": "^8.43.0",
+    "@typescript-eslint/parser": "^8.43.0",
     "esbuild": "0.25.9",
+    "eslint": "^9.35.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-prettier": "^5.5.4",
     "husky": "^9.1.7",
     "nodemon": "^3.1.10",
     "prettier": "^3.6.2",

@@ -17,15 +17,20 @@ const entryPoints = await glob([
 
 // 打包核心入口
 await build({
+  // todo 多入口打包
   // entryPoints: ['./src/main.ts'], // 配置为多个入口
+  //  outbase: 'src', // 保持 src 目录结构
+
   entryPoints,
   outdir, // 输出到 dist 目录
-  bundle: true, // 开启打包
-  outbase: 'src', // 保持 src 目录结构
+  bundle: true,
   platform: 'node', // 针对 Node.js 平台
-  target: 'node18', // 目标 Node.js 版本
+  target: 'node20', // 目标 Node.js 版本
   format: 'esm', // 输出为 ESM 格式
-  minify: false, // 不压缩代码，方便调试
+
+  //! 正式生产模式开启
+  // minify: false,
+  // sourcemap: false,
   external: [
     // Node.js 内置模块
     'fs',
