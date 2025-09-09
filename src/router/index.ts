@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { setupDefaultRoute } from './routes/default';
+import { setupDefaultRoute } from './routes/default.js';
 
 const router = Router();
 

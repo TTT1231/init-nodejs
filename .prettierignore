@@ -42,3 +42,6 @@ coverage/
 *.woff2
 *.ttf
 *.eot
+
+# Prisma generated files
+src/prisma/generated/

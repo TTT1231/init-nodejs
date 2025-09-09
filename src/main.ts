@@ -1,32 +1,20 @@
 import express from 'express';
-
+import { setupCorsStrategy } from '#base/logic/cors/index.js';
 import http from 'http';
-import { setupCorsStrategy } from './logic/cors';
-import router from './router';
-import { setupRouterGuard } from './router/guard';
-import { setupErrorHandler } from './logic/error-handler';
+import { setupDefaultRoute } from './router/routes/default.js';
 
 const app = express();
 const port = 7001;
 
-//设置CORS策略
-setupCorsStrategy(app);
-
-//创建http服务器
 const server = http.createServer(app);
 
-// 静态资源代理
-app.use(express.static('public'));
+//cors
+setupCorsStrategy(app);
 
-//路由中间件
-app.use(router);
+//router
+setupDefaultRoute(app);
 
-//路由守卫
-setupRouterGuard(app);
-
-//全局错误处理
-setupErrorHandler(app);
-
+//run server
 server.listen(port, () => {
-   console.log(`Server is running at http://localhost:${port}`);
+  console.log(`Server is running at http://localhost:${port}`);
 });

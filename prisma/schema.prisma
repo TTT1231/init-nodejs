@@ -1,15 +1,206 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
-// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
-
 generator client {
   provider = "prisma-client-js"
-  output   = "./generated/prisma"
+  output   = "../src/prisma/generated"
+
 }
 
 datasource db {
   provider = "mysql"
   url      = env("DATABASE_URL")
+}
+
+/// csp报告模型
+model csp_reports {
+  id         Int       @id @default(autoincrement())
+  csp_report String    @db.Text
+  csp_json   Json?
+  created_at DateTime? @default(now()) @db.Timestamp(0)
+  updated_at DateTime? @default(now()) @db.Timestamp(0)
+  ip_address String?   @db.VarChar(255)
+  user_agent String?   @db.VarChar(255)
+  nonce      String?   @db.VarChar(255)
+  report_url String?   @db.VarChar(255)
+}
+
+/// kaixiang模型
+model kaixiang {
+  id                     Int                  @id @default(autoincrement())
+  ///设备名称(WSC-KZ-16/WSC-KZ-25)
+  kaixiang_name          String               @db.VarChar(20)
+  ///开箱空跑节拍
+  unbox_run_beat         String               @db.VarChar(50)
+  box_empty_run_time     String?              @db.VarChar(50)
+  robot_load             String               @db.VarChar(50)
+  working_radius         String?              @db.VarChar(20)
+  air_source_requirement String?              @db.VarChar(20)
+  communication_mode     String?              @db.VarChar(20)
+  material               String?              @db.VarChar(100)
+  ambient_temperature    String?              @db.VarChar(20)
+  ambient_humidity       String?              @db.VarChar(50)
+  rated_voltage          String?              @db.VarChar(20)
+  equipment_noise        String?              @db.VarChar(20)
+  equipment_footprint    String?              @db.VarChar(50)
+  ip_level               String?              @db.VarChar(10)
+  butt_height            String?              @db.VarChar(20)
+  conversion_time        String?              @db.VarChar(255)
+  air_consumption        String?              @db.VarChar(20)
+  carton_direction       String?              @db.VarChar(255)
+  carton_size            String?              @db.VarChar(100)
+  product_size           String?              @db.VarChar(100)
+  created_at             DateTime?            @default(now()) @db.Timestamp(0)
+  updated_at             DateTime?            @default(now()) @db.Timestamp(0)
+  productType            kaixiang_productType @default(OB)
+  kaixiang_config        kaixiang_config[]
+  opproject              opproject[]
+}
+
+/// kaixiang_config模型
+model kaixiang_config {
+  id                 Int       @id @default(autoincrement())
+  kaixiang_id        Int
+  item_category      String    @db.VarChar(50)
+  item_name          String    @db.VarChar(50)
+  main_configuration String?   @db.VarChar(100)
+  brand              String?   @db.VarChar(50)
+  created_at         DateTime? @default(now()) @db.Timestamp(0)
+  updated_at         DateTime? @default(now()) @db.Timestamp(0)
+  kaixiang           kaixiang  @relation(fields: [kaixiang_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "kaixiang_config_ibfk_1")
+
+  @@index([kaixiang_id], map: "kaixiang_id")
+}
+
+/// maduo模型
+model maduo {
+  id                  Int               @id @default(autoincrement())
+  mdName              String            @db.VarChar(100)
+  payload             Int
+  workRadius          Int
+  mdMaxHeight         Int
+  mdMaxSpeed          Int
+  maxPowerConsumption Float             @db.Float
+  mdWeight            Int
+  footLengh           Int
+  footHeight          Int
+  minFactoryHeight    Float             @db.Float
+  productType         maduo_productType @default(MD)
+  mdproject           mdproject[]
+}
+
+///mdproject模型
+model mdproject {
+  id          Int       @id @default(autoincrement())
+  projectId   Int
+  projectName String    @db.VarChar(255)
+  fileType    String    @default("zip") @db.VarChar(255)
+  file_size   Float?    @db.Float
+  file_data   Bytes
+  created_at  DateTime? @default(now()) @db.Timestamp(0)
+  updated_at  DateTime? @default(now()) @db.Timestamp(0)
+  maduo       maduo     @relation(fields: [projectId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "mdproject_ibfk_1")
+
+  @@index([projectId], map: "projectId")
+}
+///opproject模型
+model opproject {
+  id          Int       @id @default(autoincrement())
+  projectId   Int
+  projectName String    @db.VarChar(255)
+  fileType    String    @default("zip") @db.VarChar(255)
+  file_size   Float?    @db.Float
+  file_data   Bytes
+  created_at  DateTime? @default(now()) @db.Timestamp(0)
+  updated_at  DateTime? @default(now()) @db.Timestamp(0)
+  kaixiang    kaixiang  @relation(fields: [projectId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "opproject_ibfk_1")
+
+  @@index([projectId], map: "projectId")
+}
+
+/// users模型
+model users {
+  id              Int            @id @default(autoincrement())
+  userName        String?        @db.VarChar(50)
+  userEmail       String?        @db.VarChar(100)
+  userAccount     String         @db.VarChar(50)
+  userPassword    String         @db.VarChar(100)
+  userPhone       String?        @db.VarChar(20)
+  userAddress     String?        @db.VarChar(200)
+  userCompanyName String?        @db.VarChar(100)
+  userFirstName   String?        @db.VarChar(10)
+  userSex         users_userSex
+  userAuth        users_userAuth @default(普通用户)
+}
+
+/// zhuangxiang模型
+model zhuangxiang {
+  id                 Int                     @id @default(autoincrement())
+  zhuangxiangName    String                  @db.VarChar(100)
+  workSpeedMin       Int
+  workSpeedMax       Int
+  suitProductSize    String                  @db.VarChar(100)
+  suitBoxSize        String                  @db.VarChar(200)
+  suitProduct        String                  @db.VarChar(200)
+  maxAdvantage       String                  @db.VarChar(100)
+  mainMatrial        String                  @db.VarChar(255)
+  maxKW              Int
+  extraPayload       String                  @db.VarChar(100)
+  profileSize        String                  @db.VarChar(200)
+  coordinateRobot    String                  @db.VarChar(100)
+  pbWeight           Int
+  productType        zhuangxiang_productType @default(PB)
+  zhuangxiang_config zhuangxiang_config[]
+  zhuangxiangproject zhuangxiangproject[]
+}
+
+/// zhuangxiang_config模型
+model zhuangxiang_config {
+  id             Int         @id @default(autoincrement())
+  zhuangxiang_id Int
+  component_type String      @db.VarChar(50)
+  brand          String      @db.VarChar(100)
+  created_at     DateTime?   @default(now()) @db.Timestamp(0)
+  updated_at     DateTime?   @default(now()) @db.Timestamp(0)
+  zhuangxiang    zhuangxiang @relation(fields: [zhuangxiang_id], references: [id], onDelete: Cascade, map: "fk_zhuangxiang_config")
+
+  @@index([zhuangxiang_id], map: "idx_zhuangxiang_id")
+}
+
+/// zhuangxiangproject模型
+model zhuangxiangproject {
+  id          Int         @id @default(autoincrement())
+  projectId   Int
+  projectName String      @db.VarChar(255)
+  fileType    String      @default("zip") @db.VarChar(255)
+  file_size   Float?      @db.Float
+  file_data   Bytes
+  created_at  DateTime?   @default(now()) @db.Timestamp(0)
+  updated_at  DateTime?   @default(now()) @db.Timestamp(0)
+  zhuangxiang zhuangxiang @relation(fields: [projectId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "zhuangxiangproject_ibfk_1")
+
+  @@index([projectId], map: "projectId")
+}
+
+enum users_userSex {
+  男 @map("男")
+  女 @map("女")
+}
+
+enum users_userAuth {
+  超级管理员 @map("超级管理员")
+  管理员 @map("管理员")
+  普通用户 @map("普通用户")
+}
+
+enum maduo_productType {
+  MD
+  OB
+  PB
+  SK
+}
+
+enum zhuangxiang_productType {
+  PB
+}
+
+enum kaixiang_productType {
+  OB
 }

@@ -1,7 +1,7 @@
 {
   // =============================== 编辑器爱好设置 ================================
   // 缩进与格式化
-  "editor.tabSize": 3, // 制表符宽度为3空格（匹配 Prettier）
+  "editor.tabSize": 2, // 制表符宽度为3空格（匹配 Prettier）
   "editor.detectIndentation": false, // 禁用自动检测缩进（强制使用tabSize）
   "editor.insertSpaces": true, // 使用空格而不是制表符
   "editor.renderWhitespace": "selection", // 只在选中时显示空白字符

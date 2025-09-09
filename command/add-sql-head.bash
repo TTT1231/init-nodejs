@@ -7,7 +7,7 @@
 # -- 变更摘要: [变更摘要]
 # -- 回滚方案: [回滚方案]
 
-MIGRATIONS_DIR="prisma/migrations"
+MIGRATIONS_DIR="../prisma/migrations"
 
 find "$MIGRATIONS_DIR" -name "migration.sql" | while read -r file; do
   # 检查是否存在标准头信息
